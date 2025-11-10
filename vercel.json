@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "name": "eventconnect",
+  "builds": [
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "backend/package.json",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "bot/package.json",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/src/$1"
+    },
+    {
+      "src": "/bot/(.*)",
+      "dest": "/bot/src/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/$1"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "functions": {
+    "backend/src/**/*.ts": {
+      "maxDuration": 30
+    },
+    "bot/src/**/*.ts": {
+      "maxDuration": 30
+    }
+  }
+}
